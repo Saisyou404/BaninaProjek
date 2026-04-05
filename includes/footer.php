@@ -28,12 +28,11 @@ $categories = $db->query("SELECT * FROM categories WHERE is_active=1 ORDER BY so
                     <?php if ($instagram): ?>
                     <a href="https://instagram.com/<?= ltrim(sanitize($instagram), '@') ?>" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
                     <?php endif; ?>
-                    <?php if ($facebook): ?>
-                    <a href="https://facebook.com/<?= sanitize($facebook) ?>" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
-                    <?php endif; ?>
+
                     <?php if ($shopee): ?>
-                    <a href="<?= sanitize($shopee) ?>" target="_blank" title="Shopee"><i class="fas fa-store"></i></a>
+                    <a href="https://shopee.co.id/banina.fact?entryPoint=ShopBySearch&searchKeyword=banina<?= sanitize($shopee) ?>" target="_blank" title="Shopee"><i class="fas fa-store"></i></a>
                     <?php endif; ?>
+
                     <a href="https://wa.me/<?= sanitize($whatsapp) ?>" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
             </div>

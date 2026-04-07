@@ -60,13 +60,12 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                     <?php endforeach; ?>
                 </div>
             </div>
-            <a href="<?= SITE_URL ?>/pages/about.php" class="<?= $currentPage == 'about.php' ? 'active' : '' ?>">Tentang</a>
+            <a href="<?= SITE_URL ?>/pages/about.php" class="<?= $currentPage == 'about.php' ? 'active' : '' ?>">Profil</a>
             <a href="<?= SITE_URL ?>/pages/contact.php" class="<?= $currentPage == 'contact.php' ? 'active' : '' ?>">Kontak</a>
         </nav>
 
-        <a href="https://wa.me/<?= sanitize($whatsapp) ?>?text=<?= urlencode(getSetting('whatsapp_greeting')) ?>"
-           class="btn-wa" target="_blank">
-            <i class="fab fa-whatsapp"></i> Hubungi Kami
+        <a href="<?= sanitize(getSetting('shopee')) ?: 'https://shopee.co.id/banina.fact' ?>" class="btn-wa" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-store"></i> Toko Shopee
         </a>
 
         <button class="nav-toggle" id="navToggle">
@@ -82,6 +81,9 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <?php foreach ($categories as $cat): ?>
     <a href="<?= SITE_URL ?>/pages/catalog.php?category=<?= $cat['slug'] ?>" style="padding-left:2rem;font-size:0.88rem;">↳ <?= sanitize($cat['name']) ?></a>
     <?php endforeach; ?>
-    <a href="<?= SITE_URL ?>/pages/about.php">Tentang Kami</a>
+    <a href="<?= SITE_URL ?>/pages/about.php">Profil</a>
     <a href="<?= SITE_URL ?>/pages/contact.php">Kontak</a>
+    <a href="<?= sanitize(getSetting('shopee')) ?: 'https://shopee.co.id/banina.fact' ?>" class="btn-wa" target="_blank" rel="noopener noreferrer">
+        <i class="fas fa-store"></i> Toko Shopee
+    </a>
 </div>

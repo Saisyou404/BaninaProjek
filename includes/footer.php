@@ -29,9 +29,7 @@ $categories = $db->query("SELECT * FROM categories WHERE is_active=1 ORDER BY so
                     <a href="https://instagram.com/<?= ltrim(sanitize($instagram), '@') ?>" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
                     <?php endif; ?>
 
-                    <?php if ($shopee): ?>
-                    <a href="https://shopee.co.id/banina.fact?entryPoint=ShopBySearch&searchKeyword=banina<?= sanitize($shopee) ?>" target="_blank" title="Shopee"><i class="fas fa-store"></i></a>
-                    <?php endif; ?>
+                    <a href="<?= sanitize($shopee) ?: 'https://shopee.co.id/banina.fact' ?>" target="_blank" rel="noopener noreferrer" title="Shopee"><i class="fas fa-store"></i></a>
 
                     <a href="https://wa.me/<?= sanitize($whatsapp) ?>" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 </div>
